@@ -56,7 +56,7 @@ if ("POST".equalsIgnoreCase(request.getMethod())) {
 
       rs.close(); ps.close();
 
-      // persons insert (kolonların DB’de olduğu varsayımıyla; sende bu yapı var)
+      // Kişi profilini kaydet.
       ps = con.prepareStatement(
         "INSERT INTO persons(user_id, first_name, last_name, gender, hobbies, city, address, phone, job, email, website, facebook, twitter, photo_file, grad_year, map_url, school) " +
         "VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)"

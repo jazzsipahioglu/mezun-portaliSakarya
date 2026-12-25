@@ -4,7 +4,7 @@
 <%
 request.setCharacterEncoding("UTF-8");
 
-// POST: yeni foto post ekleme (opsiyonel — sende vardı, koruyorum)
+// POST: yeni fotoğraf ekleme
 String msg = null;
 
 Integer uid = (Integer) session.getAttribute("uid");
@@ -89,7 +89,7 @@ if ("POST".equalsIgnoreCase(request.getMethod())) {
     try{
       con = getConn();
 
-      // yorum sayısı için subquery (photo_comments yoksa hata verir; sende var diye varsayıyorum)
+      // Fotoğraf yorum sayısı
       ps = con.prepareStatement(
         "SELECT p.id, p.title, p.file, p.likes, p.created_at, " +
         " (SELECT COUNT(*) FROM photo_comments c WHERE c.photo_id = p.id) AS comment_count " +

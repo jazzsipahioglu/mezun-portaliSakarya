@@ -8,7 +8,7 @@ String msg = null;
 
 int uid = currentUserId(session);
 
-// title kolonu var mı? (sende bazen yoktu -> fm.title does not exist hatası buradan geliyordu)
+// Başlık sütununun varlığını kontrol et.
 boolean hasTitle = false;
 try (Connection tmp = getConn()) {
   hasTitle = hasColumn(tmp, "forum_messages", "title");

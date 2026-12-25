@@ -48,11 +48,11 @@ Uygulama, Java 17 ve üzeri ile uyumludur. Docker yapılandırmasında Java 21 v
 | `ADMIN_PASSWORD` | Başlangıç yönetici hesabının parolası |
 | `DEMO_PASSWORD` | İsteğe bağlı örnek normal kullanıcı hesabının parolası |
 
-Veritabanı şeması ve örnek kayıtlar ilk bağlantıda oluşturulur. Maven paketleme komutu `mvn clean package` ile oluşturulan `target/ROOT.war`, Tomcat üzerinde çalıştırılabilir. Hesap parolaları kaynak kodda tutulmaz.
+Veritabanı şeması ve örnek kayıtlar ilk bağlantıda oluşturulur. Kurgusal başlangıç profillerinin boş alanları bir defalık SQL güncellemesi ile tamamlanır. Maven paketleme komutu `mvn clean package` ile oluşturulan `target/ROOT.war`, Tomcat üzerinde çalıştırılabilir. Hesap parolaları kaynak kodda tutulmaz.
 
 ## Veri ve güvenlik
 
-Veritabanı işlemlerinde parametreli SQL sorguları; oturum işlemlerinde yetki kontrolleri, CSRF koruması ve PBKDF2 parola özetleme kullanılır. Başlangıç verilerindeki kişi ve iletişim bilgileri örnek kayıtlardır. Kullanıcılar, yalnızca paylaşımına izin verdikleri bilgileri ve medya içeriklerini yayımlamalıdır.
+Veritabanı işlemlerinde parametreli SQL sorguları; oturum işlemlerinde yetki kontrolleri, CSRF koruması ve PBKDF2 parola özetleme kullanılır. Başlangıç verilerindeki kişi, telefon, adres ve sosyal medya bilgileri kurgusal örnek kayıtlardır; telefonlar aranabilir numaralar değildir. Harita bağlantıları yalnızca şehir merkezlerini gösterir. Kullanıcılar, yalnızca paylaşımına izin verdikleri bilgileri ve medya içeriklerini yayımlamalıdır.
 
 Fotoğraf galerisi uygulama dizinindeki görselleri kullanır. YouTube videoları gömülmeye izin veren video bağlantılarıyla eklenebilir. Başlangıç video galerisi yerel MP4 dosyaları içerir.
 

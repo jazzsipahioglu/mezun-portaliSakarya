@@ -43,6 +43,13 @@ public final class DBUtil {
                         st.executeUpdate("INSERT INTO portal_setup(id) VALUES (1)");
                     }
                 }
+                // Başlangıç profillerinin isteğe bağlı alanlarını bir kez tamamla.
+                try(ResultSet rs = st.executeQuery("SELECT id FROM portal_setup WHERE id=2")) {
+                    if (!rs.next()) {
+                        runSql(c, "/sql/03_profile_details.sql");
+                        st.executeUpdate("INSERT INTO portal_setup(id) VALUES (2)");
+                    }
+                }
             }
             createAccount(c, "admin", env("ADMIN_PASSWORD", ""), "ADMIN");
             createAccount(c, "demo", env("DEMO_PASSWORD", ""), "USER");

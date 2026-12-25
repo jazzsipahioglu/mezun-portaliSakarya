@@ -13,11 +13,11 @@
 
 <%@ include file="WEB-INF/jspf/nav.jspf" %>
 
-<div class="container">
+<div class="container directory-page">
   <h1>Kim, Nerede, Ne Yapıyor?</h1>
 
   <div class="card table-scroll">
-    <table style="width:100%; border-collapse:collapse;">
+    <table class="directory-table" style="width:100%; border-collapse:collapse;">
       <tr style="text-align:left; border-bottom:1px solid var(--line);">
         <th style="padding:8px;">Ad Soyad</th>
         <th style="padding:8px;">Şehir</th>

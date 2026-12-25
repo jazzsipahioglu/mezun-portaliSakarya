@@ -15,7 +15,7 @@ if("POST".equalsIgnoreCase(request.getMethod())){
 }
 
 // kişi alanları
-String first="", last="", city="", job="", email="", phone="", address="", website="", facebook="", twitter="", photo="", mapUrl="", gender="", hobbies="";
+String first="", last="", city="", job="", email="", phone="", address="", website="", facebook="", twitter="", photo="", mapUrl="", gender="", hobbies="", school="";
 Integer gradYear = null;
 
 try(Connection conn = getConn()){
@@ -37,6 +37,7 @@ try(Connection conn = getConn()){
     mapUrl = rs.getString("map_url");
     gender = rs.getString("gender");
     hobbies = rs.getString("hobbies");
+    school = rs.getString("school");
     try{ gradYear = (Integer)rs.getObject("grad_year"); }catch(Exception ex){ gradYear=null; }
   } else {
     err = "Kişi bulunamadı (id=" + id + ")";
@@ -80,16 +81,20 @@ String img = avatar(photo);
 
       <p><b>Mezuniyet Yılı:</b> <%= (gradYear==null ? "-" : gradYear) %></p>
       <p><b>Şehir:</b> <%= esc(city) %></p>
+      <p><b>Şimdiki okul:</b> <%= esc(school) %></p>
       <p><b>İş / Pozisyon:</b> <%= esc(job) %></p>
       <p><b>E-posta:</b> <%= esc(email) %></p>
       <p><b>Telefon:</b> <%= esc(phone) %></p>
       <p><b>Adres:</b> <%= esc(address) %></p>
       <p><b>Cinsiyet:</b> <%= esc(gender) %></p>
       <p><b>Hobiler:</b> <%= esc(hobbies) %></p>
+      <p><b>Web:</b> <%= esc(website) %></p>
+      <p><b>Facebook:</b> <%= esc(facebook) %></p>
+      <p><b>Twitter:</b> <%= esc(twitter) %></p>
 
       <div style="margin-top:12px; display:flex; gap:8px; flex-wrap:wrap;">
         <% if(!safeLink(website).isEmpty()){ %>
-          <a class="btn secondary" target="_blank" href="<%= esc(safeLink(website)) %>" rel="noopener noreferrer">Website</a>
+          <a class="btn secondary" target="_blank" href="<%= esc(safeLink(website)) %>" rel="noopener noreferrer">Web sitesini aç</a>
         <% } %>
         <% if(!safeLink(facebook).isEmpty()){ %>
           <a class="btn secondary" target="_blank" href="<%= esc(safeLink(facebook)) %>" rel="noopener noreferrer">Facebook</a>
