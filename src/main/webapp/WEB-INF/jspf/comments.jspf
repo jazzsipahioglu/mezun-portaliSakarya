@@ -1,0 +1,14 @@
+<section class="card comments">
+ <h2>Yorumlar</h2>
+ <% if(isLogged(session)){ %>
+ <form method="post" action="<%= detailPage %>?id=<%= itemId %>">
+   <input type="hidden" name="csrf" value="<%= esc(csrf) %>"><input type="hidden" name="action" value="comment">
+   <label>Yorumunuz<textarea name="ctext" maxlength="2000" rows="3" required></textarea></label><button class="btn">Yorum gönder</button>
+ </form><% }else{ %><p><a href="giris.jsp">Yorum yazmak için giriş yap.</a></p><% } %>
+ <div class="table-scroll"><table class="table"><thead><tr><th>Tarih / Saat</th><th>Yorumcu</th><th>Yorum</th></tr></thead><tbody>
+ <% try(Connection c=getConn();PreparedStatement p=c.prepareStatement("SELECT name,message,created_at FROM "+commentTable+" WHERE "+commentKey+"=? ORDER BY id DESC")){
+ p.setInt(1,itemId);try(ResultSet r=p.executeQuery()){boolean any=false;while(r.next()){any=true;String utc=instant(r.getTimestamp("created_at")); %>
+ <tr><td><time data-utc="<%= esc(utc) %>"><%= esc(utc) %></time></td><td><%= esc(r.getString("name")) %></td><td><%= esc(r.getString("message")) %></td></tr>
+ <% }if(!any){ %><tr><td colspan="3">Henüz yorum yok.</td></tr><% }}}catch(Exception e){ %><tr><td colspan="3">Yorumlar alınamadı.</td></tr><% } %>
+ </tbody></table></div>
+</section>

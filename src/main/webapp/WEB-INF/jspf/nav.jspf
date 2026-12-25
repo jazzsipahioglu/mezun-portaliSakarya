@@ -1,0 +1,10 @@
+<div class="navbar">
+ <a class="brand" href="index.jsp"><span class="brand-mark">M</span> Mezun Portalı <small>SAKARYA</small></a>
+ <nav class="navlinks" aria-label="Ana menü">
+ <% String currentPage=request.getServletPath(); String[][] pages={{"index.jsp","Anasayfa"},{"kisiler.jsp","Kişiler"},{"fotograflar.jsp","Fotoğraflar"},{"videolar.jsp","Videolar"},{"forum.jsp","Forum"},{"kimnerede.jsp","Kim, Nerede?"},{"harita.jsp","Harita"},{"bulusma.jsp","Buluşmalar"}};
+ for(String[] item:pages){ %><a class="link <%= currentPage.endsWith("/"+item[0])?"active":"" %>" href="<%= item[0] %>"><%= item[1] %></a><% }
+ if(isLogged(session)){ if(isAdmin(session)){ %><a class="link" href="admin.jsp">Yönetim</a><% } %>
+ <form class="inline" method="post" action="logout.jsp"><input type="hidden" name="csrf" value="<%= esc(csrf) %>"><button class="link logout" type="submit">Çıkış</button></form>
+ <% }else{ %><a class="link" href="kayit.jsp">Kayıt</a><a class="link" href="giris.jsp">Giriş</a><% } %>
+ </nav>
+</div>

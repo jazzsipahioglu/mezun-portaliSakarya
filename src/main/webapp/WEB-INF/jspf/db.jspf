@@ -1,0 +1,52 @@
+<%@ page import="java.sql.*,java.util.*,util.DBUtil" %>
+<%!
+  public Connection getConn() throws Exception { return DBUtil.getConnection(); }
+  public String esc(String s){ return s==null?"":s.replace("&","&amp;").replace("<","&lt;").replace(">","&gt;").replace("\"","&quot;").replace("'","&#39;"); }
+  public String txt(String s,int max){ if(s==null)return ""; s=s.trim();return s.length()>max?s.substring(0,max):s; }
+  public int number(String s,int fallback){ try{return Integer.parseInt(s);}catch(Exception e){return fallback;} }
+  public int currentUserId(jakarta.servlet.http.HttpSession sess){ Object o=sess.getAttribute("uid");return o instanceof Integer?(Integer)o:-1; }
+  public boolean isLogged(jakarta.servlet.http.HttpSession sess){return currentUserId(sess)>0;}
+  public boolean isAdmin(jakarta.servlet.http.HttpSession sess){
+    int uid=currentUserId(sess); if(uid<1)return false;
+    try(Connection c=getConn();PreparedStatement p=c.prepareStatement("SELECT role FROM users WHERE id=?")){
+       p.setInt(1,uid);try(ResultSet r=p.executeQuery()){return r.next() && "ADMIN".equals(r.getString(1));}
+    }catch(Exception e){return false;}
+  }
+  public String who(jakarta.servlet.http.HttpSession sess){Object n=sess.getAttribute("username");return n==null?"":String.valueOf(n);}
+  public String instant(Timestamp t){return t==null?"":t.toInstant().toString();}
+  public String safeLink(String s){return s!=null && (s.startsWith("https://")||s.startsWith("http://"))?s:"";}
+  public String avatar(String s){
+    if(s!=null && s.matches("(?:[1-9]|[12][0-9]|30)\\.jpg"))return "uploads/photos/"+s;
+    return "img/default-avatar.png";
+  }
+  public boolean hasColumn(Connection c,String t,String col)throws Exception{
+    try(ResultSet r=c.getMetaData().getColumns(null,"public",t,col)){return r.next();}
+  }
+  public String youtubeId(String url){
+    try{
+      java.net.URI u=new java.net.URI(url.trim());String h=u.getHost();String id="";
+      if(!"https".equalsIgnoreCase(u.getScheme())||h==null)return "";
+      if(h.equalsIgnoreCase("youtu.be"))id=u.getPath().substring(1);
+      else if(h.equalsIgnoreCase("youtube.com")||h.equalsIgnoreCase("www.youtube.com")||h.equalsIgnoreCase("m.youtube.com")){
+        if(u.getPath().startsWith("/embed/")||u.getPath().startsWith("/shorts/"))id=u.getPath().substring(u.getPath().lastIndexOf('/')+1);
+        else if(u.getQuery()!=null)for(String q:u.getQuery().split("&"))if(q.startsWith("v="))id=q.substring(2);
+      }
+      return id.matches("[A-Za-z0-9_-]{11}")?id:"";
+    }catch(Exception e){return "";}
+  }
+  public boolean localVideo(String s){return s!=null && s.matches("uploads/videos/(2008|2009|2010)\\.mp4");}
+  public String videoThumb(String s){
+    if(localVideo(s))return "uploads/photos/"+s.substring(s.lastIndexOf('/')+1,s.length()-4)+".png";
+    String id=youtubeId(s);return id.isEmpty()?"img/default-avatar.png":"https://i.ytimg.com/vi/"+id+"/hqdefault.jpg";
+  }
+%>
+<%
+request.setCharacterEncoding("UTF-8");
+response.setHeader("X-Content-Type-Options","nosniff");
+response.setHeader("Referrer-Policy","strict-origin-when-cross-origin");
+String csrf=(String)session.getAttribute("csrf");
+if(csrf==null){csrf=java.util.UUID.randomUUID().toString();session.setAttribute("csrf",csrf);}
+if("POST".equalsIgnoreCase(request.getMethod()) && !csrf.equals(request.getParameter("csrf"))){
+  response.sendError(403,"Geçersiz form oturumu");return;
+}
+%>
