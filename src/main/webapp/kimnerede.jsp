@@ -20,6 +20,7 @@
     <table style="width:100%; border-collapse:collapse;">
       <tr style="text-align:left; border-bottom:1px solid var(--line);">
         <th style="padding:8px;">Ad Soyad</th>
+        <th style="padding:8px;">Şehir</th>
         <th style="padding:8px;">Adres</th>
         <th style="padding:8px;">Telefon</th>
         <th style="padding:8px;">Mezuniyet Yılı</th>
@@ -33,7 +34,7 @@
       <%
       try(Connection conn = getConn();
           PreparedStatement ps = conn.prepareStatement(
-            "SELECT first_name,last_name,address,phone,grad_year,school,job,email,website,facebook,twitter " +
+            "SELECT first_name,last_name,city,address,phone,grad_year,school,job,email,website,facebook,twitter " +
             "FROM persons ORDER BY id ASC"
           );
           ResultSet rs = ps.executeQuery()
@@ -44,6 +45,7 @@
       %>
         <tr style="border-bottom:1px solid var(--line);">
           <td style="padding:8px;"><%= esc(full.trim()) %></td>
+          <td style="padding:8px;"><%= esc(rs.getString("city")) %></td>
           <td style="padding:8px;"><%= esc(rs.getString("address")) %></td>
           <td style="padding:8px;"><%= esc(rs.getString("phone")) %></td>
           <td style="padding:8px;"><%= esc(rs.getString("grad_year")) %></td>
@@ -57,7 +59,7 @@
         }
       } catch(Exception e){
       %>
-        <tr><td colspan="10" style="padding:8px; color:#ef4444;">İşlem şu anda tamamlanamadı.</td></tr>
+        <tr><td colspan="11" style="padding:8px; color:#ef4444;">İşlem şu anda tamamlanamadı.</td></tr>
       <%
       }
       %>

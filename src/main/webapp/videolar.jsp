@@ -114,8 +114,8 @@ if("POST".equalsIgnoreCase(request.getMethod())){
           <h3 style="margin-top:10px;"><%= esc(title) %></h3>
         </a>
 
-        <div style="color:var(--muted); font-size:12px;"><%= esc(dt) %></div>
-        <div style="color:var(--muted); font-size:12px; margin-top:4px;"><%= esc(url) %></div>
+        <div style="color:var(--muted); font-size:12px;"><time data-utc="<%= esc(dt) %>"><%= esc(dt) %></time></div>
+        <div style="color:var(--muted); font-size:12px; margin-top:4px;"><%= yt ? "YouTube" : "MP4" %></div>
 
         <div style="margin-top:10px; display:flex; gap:8px;">
           <a class="btn" href="video.jsp?id=<%= id %>">Detay</a>

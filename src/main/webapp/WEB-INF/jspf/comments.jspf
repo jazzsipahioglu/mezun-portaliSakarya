@@ -1,3 +1,4 @@
+<%@ page pageEncoding="UTF-8" %>
 <section class="card comments">
  <h2>Yorumlar</h2>
  <% if(isLogged(session)){ %>
