@@ -1,6 +1,13 @@
-# Geliştirme kontrolleri
-- Java yardımcı kodu derlendi; JSP sayfalarının Java scriptlet/declaration/ifade parçaları birleştirilip Java derleyicisiyle kontrol edildi (gerçek Tomcat JSP derlemesi yerine geçmez).
-- PBKDF2 doğru parola/kötü parola/düz metin parola kontrolü başarılı.
-- JavaScript sözdizimi kontrolleri; harita JS davranışı simüle edilmiş DOM üzerinde 7 kontrol başarılı (sığdırma, zoom+, pan, zoom-, reset, mobil yeniden boyutlanma, tekerlek).
-- Yerel statik dosya bağlantıları kontrol edildi.
-- Gerçek PostgreSQL, Maven/Tomcat ve tarayıcı çalışma testi bu ortamda yapılamadı; Render'a yükledikten sonra README'deki kabul testleri gerekli.
+# İşlevsel test senaryoları
+
+| Modül | Beklenen davranış |
+|---|---|
+| Kayıt ve giriş | Geçerli bilgilerle üye oluşturulması, oturum açılması ve kapatılması |
+| Forum | Mesaj eklenmesi, tarih-saat gösterimi ve sayfalar arasında gezinme |
+| Kişiler | Mezuniyet yılı filtresi, profil görüntüleme ve yorum ekleme |
+| Fotoğraflar | Galeri, büyük fotoğraf, yorum, beğeni ve kişi etiketine yönlendirme |
+| Videolar | Yerel video oynatma, gömülü YouTube videosu ve yorum ekleme |
+| Mezun rehberi | Üye bilgilerinin veritabanından okunması ve listelenmesi |
+| Harita | Sürükleme, yakınlaştırma, uzaklaştırma ve başlangıç görünümüne dönme |
+| Yönetim | Yetki kontrolü, mesaj/yorum düzenleme ve silme, üyelik yönetimi |
+| Uyumluluk | Masaüstü ve mobil ekranlarda uygun görünüm |

@@ -161,7 +161,7 @@ if ("POST".equalsIgnoreCase(request.getMethod())) {
       <label>Profil fotoğrafı (örnek görseller)</label><select name="photo_file"><option value="">Varsayılan avatar</option><% for(int n=1;n<=30;n++){ %><option value="<%= n %>.jpg">Örnek fotoğraf <%= n %></option><% } %></select>
       <label>Google Maps Link</label><input name="map_url" placeholder="https://maps.google.com/...">
 
-      <p class="muted">Bu eğitim demosunda gerçek adres, telefon ve özel iletişim bilgisi paylaşmayın. Profil bilgilerinin sitede görüneceğini unutmayın.</p><label class="choice"><input type="checkbox" name="consent" value="yes" required> Örnek profil bilgilerimin gösterilmesini kabul ediyorum.</label><div class="actions"><button class="btn" type="submit">Kayıt Ol</button><button class="btn secondary" type="reset">Temizle</button></div>
+      <p class="muted">Profil bilgileriniz sitede görüntülenir. Yalnızca paylaşılmasına izin verdiğiniz bilgileri giriniz.</p><label class="choice"><input type="checkbox" name="consent" value="yes" required> Profil bilgilerimin platformda görüntülenmesini kabul ediyorum.</label><div class="actions"><button class="btn" type="submit">Kayıt Ol</button><button class="btn secondary" type="reset">Temizle</button></div>
     </form>
   </div>
 </div>
